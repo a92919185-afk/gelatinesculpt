@@ -1,0 +1,371 @@
+/*
+ * THEME: Gelatine Sculpt
+ * Source: https://gelatinesculpt.com/ — actual brand colors from product packaging + page
+ * DNA: research/us-gelatinesculpt-dna.md
+ * Type: Cyan-blue hero/dark sections, hot-pink primary brand, white content sections
+ * Fonts: Poppins (headings) + Lato (body)
+ * Colors: primary #d81b72, cta-bg #d81b72, bg #f5fafd, dark #0d3a52
+ *
+ * MAINTAINER NOTE — variable names MUST match theme.css exactly.
+ */
+
+@import url('theme.css');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:wght@400;500;600;700&display=swap');
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+
+:root {
+  /* Primary brand: hot pink/magenta (packaging headline color) */
+  --primary:       #d81b72;
+  --primary-dark:  #a81358;
+  --primary-light: #fce8f3;
+  --secondary:     #e8f6fc;
+
+  /* Backgrounds — light cyan-tinted white content, cyan-blue dark sections */
+  --bg:            #f5fafd;
+  --bg-alt:        #f8fbfe;
+  --dark:          #0d3a52;
+  --alert-bg:      #0d6ea0;
+  --trust-bg:      #f5fafd;
+
+  /* Text */
+  --text:          #1a2e3a;
+  --text-muted:    #5a7a8a;
+
+  /* CTA button: hot pink (brand primary), white text */
+  --cta-bg:        #d81b72;
+  --cta-text:      #ffffff;
+
+  /* Misc */
+  --border:        #c8e8f5;
+  --star:          #f59e0b;
+
+  /* Typography */
+  --font-heading:  'Poppins', sans-serif;
+  --font-body:     'Lato', Arial, sans-serif;
+
+  /* Shape */
+  --radius-card:   12px;
+  --radius-btn:    50px;
+}
+
+/* ============================================
+   HERO — cyan-blue gradient (brand background)
+   ============================================ */
+
+#hero {
+  background: linear-gradient(135deg, #0a4f7a 0%, #1280b8 40%, #1a9fd4 75%, #0d8aaa 100%);
+}
+
+/* ============================================
+   SOCIAL PROOF / STATS — hot pink gradient
+   ============================================ */
+
+#social-proof {
+  background: linear-gradient(135deg, #a8115a 0%, #d81b72 45%, #e8257e 80%, #c2186a 100%);
+}
+
+/* ============================================
+   ALERT BAR — cyan-blue brand color
+   ============================================ */
+
+#alert-bar {
+  background: var(--alert-bg);
+}
+
+/* ============================================
+   LOGO — 50% size reduction (desktop + mobile)
+   ============================================ */
+
+.nav-logo-img {
+  width: 90px !important;
+  height: auto !important;
+  max-width: 90px !important;
+}
+
+.nav-logo-text {
+  font-size: 0.7rem !important;
+}
+
+@media (max-width: 600px) {
+  .nav-logo-img {
+    width: 75px !important;
+    max-width: 75px !important;
+  }
+}
+
+/* ============================================
+   CTA BUTTONS
+   ============================================ */
+
+.btn-primary {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: #b5155e;
+  color: var(--cta-text);
+  transform: translateY(-1px);
+}
+
+/* Nav CTA */
+.nav-cta .btn-primary {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+}
+
+/* ============================================
+   MOBILE NAVBAR CTA — mandatory override
+   ============================================ */
+
+@media (max-width: 600px) {
+  .nav-cta {
+    display: flex !important;
+  }
+
+  .nav-cta .btn-primary {
+    padding: 9px 16px !important;
+    font-size: 0.78rem !important;
+    width: auto !important;
+    max-width: none !important;
+    white-space: nowrap;
+    border-radius: 50px !important;
+  }
+}
+
+/* ============================================
+   HERO IMAGE — rounded corners on all breakpoints
+   ============================================ */
+
+.hero-product-img {
+  border-radius: 20px;
+}
+
+.benefits-img img,
+#science .benefits-img img {
+  border-radius: 16px;
+}
+
+@media (max-width: 900px) {
+  .hero-product-img { border-radius: 16px; }
+  .benefits-img img, #science .benefits-img img { border-radius: 14px; }
+}
+
+@media (max-width: 600px) {
+  .hero-product-img { border-radius: 14px; }
+  .benefits-img img, #science .benefits-img img { border-radius: 12px; }
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--dark);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* Hero headline — white on dark */
+#hero h1,
+#hero .hero-headline {
+  color: #ffffff;
+}
+
+#hero .hero-highlight {
+  color: #ff2d88;
+}
+
+/* Override theme.css hardcoded #60a5fa — both elements are low contrast on cyan hero */
+.hero-text h1 .highlight {
+  color: #ff2d88;
+}
+
+.hero-badge {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+#hero .hero-subtext,
+#hero p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ============================================
+   TRUST BADGES
+   ============================================ */
+
+#trust {
+  background: var(--trust-bg);
+}
+
+.trust-badge-icon {
+  color: var(--primary);
+}
+
+/* ============================================
+   SOCIAL PROOF / STATS BAR
+   ============================================ */
+
+#social-proof {
+  background: linear-gradient(135deg, #a8115a 0%, #d81b72 45%, #e8257e 80%, #c2186a 100%);
+  color: #ffffff;
+}
+
+#social-proof .stat-value,
+#social-proof .stat-label {
+  color: #ffffff;
+}
+
+/* ============================================
+   BENEFITS SECTION
+   ============================================ */
+
+#benefits {
+  background: var(--bg);
+}
+
+#benefits .section-label {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ============================================
+   FEATURES / INGREDIENTS
+   ============================================ */
+
+#features {
+  background: var(--bg-alt);
+}
+
+.feature-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(46, 125, 82, 0.08);
+}
+
+.feature-card .feature-icon {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ============================================
+   SCIENCE SECTION
+   ============================================ */
+
+#science {
+  background: var(--bg);
+}
+
+#science .section-label {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.science-step-number {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* ============================================
+   REVIEWS
+   ============================================ */
+
+#reviews {
+  background: var(--bg-alt);
+}
+
+.review-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(46, 125, 82, 0.06);
+}
+
+/* Review stats bar */
+.review-stats-bar {
+  background: var(--dark);
+  color: #ffffff;
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+
+#faq {
+  background: var(--bg);
+}
+
+.faq-item summary {
+  color: var(--dark);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.faq-item[open] summary {
+  color: var(--primary);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+#footer {
+  background: var(--dark);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+#footer h3, #footer h4 {
+  color: #ffffff;
+}
+
+#footer a {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+#footer a:hover {
+  color: var(--cta-bg);
+}
+
+/* ============================================
+   GUARANTEE BADGE — hero area
+   ============================================ */
+
+.hero-guarantee {
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* ============================================
+   HERO TAGS
+   ============================================ */
+
+.hero-tag {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.hero-tag .hero-tag-icon {
+  color: var(--cta-bg);
+}
+
+/* ============================================
+   URGENCY BANNER
+   ============================================ */
+
+.urgency-banner {
+  background: var(--primary);
+  color: #ffffff;
+}
